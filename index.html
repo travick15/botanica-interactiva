@@ -58,17 +58,18 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Build_WebGL.loader.js";
+      var cacheBust = "?v=20261203b";
+      var loaderUrl = buildUrl + "/Build_WebGL.loader.js" + cacheBust;
       var config = {
         devicePixelRatio: 1,
         arguments: [],
-        dataUrl: buildUrl + "/Build_WebGL.data.unityweb",
-        frameworkUrl: buildUrl + "/Build_WebGL.framework.js.unityweb",
-        codeUrl: buildUrl + "/Build_WebGL.wasm.unityweb",
+        dataUrl: buildUrl + "/Build_WebGL.data.unityweb" + cacheBust,
+        frameworkUrl: buildUrl + "/Build_WebGL.framework.js.unityweb" + cacheBust,
+        codeUrl: buildUrl + "/Build_WebGL.wasm.unityweb" + cacheBust,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "UNAD - Ingenieria Multimedia",
         productName: "Botanica Interactiva",
-        productVersion: "0.1.0",
+        productVersion: "0.1.2",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
