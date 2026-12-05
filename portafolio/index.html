@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botánica Interactiva | Portafolio del Proyecto Multimedia · UNAD</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --forest: #1b4332;
+      --forest-mid: #2d6a4f;
+      --forest-soft: #e8f2ec;
+      --amber: #d97706;
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --border: #dfd9cc;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(27, 67, 50, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 2px solid var(--amber);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #e5efe9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #fbbf24; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--amber); color: #fff; }
+    .btn-primary:hover { background: #b45309; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-forest:hover { background: var(--forest-mid); }
+
+    .hero {
+      background: linear-gradient(135deg, #143628 0%, #1b4332 55%, #2d6a4f 100%);
+      color: #fff;
+      padding: 64px 20px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid #fbbf24;
+      color: #fde68a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2ece7;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .hero-card img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+    .hero-card small {
+      display: block;
+      margin-top: 8px;
+      color: #d1e2d8;
+      text-align: center;
+    }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 40px 20px; }
+    section { margin-bottom: 52px; }
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--forest);
+      border-left: 5px solid var(--amber);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .card h3 { color: var(--forest); margin-bottom: 10px; font-size: 1.12rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.96rem; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .metric {
+      background: var(--forest-soft);
+      border: 1px solid #c6dfd0;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .metric strong { display: block; font-size: 1.7rem; color: var(--forest); }
+    .metric span { font-size: 0.88rem; color: var(--muted); }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-card .cap { padding: 14px 16px; }
+    .gallery-card h4 { color: var(--forest); font-size: 1rem; margin-bottom: 4px; }
+    .gallery-card p { color: var(--muted); font-size: 0.88rem; }
+
+    .controls-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .controls-table th, .controls-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .controls-table th { background: var(--forest); color: #fff; }
+    kbd {
+      background: #eef2f0;
+      border: 1px solid #cbd5cf;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--forest);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .cta-box p { color: #e2ece7; max-width: 660px; margin-top: 6px; }
+
+    footer {
+      background: #14281f;
+      color: #d1ddd6;
+      padding: 32px 20px;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #fbbf24; margin-bottom: 8px; }
+    footer a { color: #93c5fd; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 92vw; max-height: 88vh; border-radius: 8px; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">🌿 Botánica Interactiva · UNAD</a>
+      <div class="nav-links">
+        <a href="#sinopsis">Sinopsis</a>
+        <a href="#arquitectura">Sistema</a>
+        <a href="#galeria">Piezas Gráficas</a>
+        <a href="#produccion">Libro GDD</a>
+        <a href="#creditos">Créditos</a>
+        <a href="https://travick15.github.io/botanica-interactiva/" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 7px 14px;">▶ Jugar WebGL</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">Proyecto de Ingeniería I (TIC) · Código 202456921 · Fase 5</span>
+        <h1>Botánica Interactiva: Simulador 3D de Fisiología y Diagnóstico Vegetal</h1>
+        <p>
+          Experiencia multimedia interactiva en WebGL donde el estudiante asume el rol de investigador de laboratorio
+          para diagnosticar ejemplares de <em>Monstera deliciosa</em> mediante instrumentos reales (sonda de humedad, lupa,
+          regadera y vista anatómica de raíces) y tomar decisiones fundamentadas en evidencia científica.
+        </p>
+        <div class="hero-actions">
+          <a href="https://travick15.github.io/botanica-interactiva/" target="_blank" rel="noopener" class="btn btn-primary">▶ Abrir Simulador WebGL</a>
+          <a href="docs/Libro_de_Produccion_Botanica_Interactiva.pdf" target="_blank" rel="noopener" class="btn btn-outline">📘 Ver Libro de Producción (PDF)</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/webgl_etiqueta.png" alt="Vista actual del simulador 3D Botánica Interactiva en WebGL" onclick="openModal(this.src)" />
+        <small>Captura real de la versión final WebGL (Unity 6000.4.2f1 · URP)</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="sinopsis">
+      <h2 class="section-title">Sinopsis, Problemática, Objetivos y Público Objetivo</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📖 Sinopsis del Proyecto</h3>
+          <p>
+            <strong>Botánica Interactiva</strong> sitúa al usuario en un laboratorio botánico 3D. En el Día 1, Inés deja una nota
+            solicitando ayuda con una <em>Monstera deliciosa</em> marcada con etiqueta azul que presenta hojas caídas.
+            A diferencia de un cuestionario tradicional, el estudiante debe llevar el ejemplar a la mesa de examen, medir humedad
+            del sustrato, observar la turgencia foliar, inspeccionar el estado de las raíces y contrastar los datos en la Bitácora
+            de Campo antes de prescribir un tratamiento y comparar los resultados celulares.
+          </p>
+        </div>
+        <div class="card">
+          <h3>⚠️ Problemática Abordada</h3>
+          <p>
+            En la enseñanza básica y media de las ciencias naturales persiste la memorización descontextualizada de conceptos
+            como turgencia celular, ósmosis o estrés hídrico y radicular, junto con la falta de laboratorios accesibles para
+            experimentar sin riesgo. El diagnóstico superficial ("hojas caídas = falta agua") conduce a errores conceptuales
+            frecuentes; este simulador demuestra que la saturación hídrica también daña las raíces e impide la absorción.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🎯 Objetivos del Sistema</h3>
+          <ul>
+            <li><strong>General:</strong> Desarrollar y publicar un simulador educativo 3D en WebGL para fortalecer el pensamiento científico y el diagnóstico fisiológico vegetal.</li>
+            <li><strong>Específico 1:</strong> Implementar mecánicas de exploración, medición instrumental y registro clínico en bitácora interactiva.</li>
+            <li><strong>Específico 2:</strong> Validar la usabilidad mediante escala SUS e iterar el sistema corrigiendo fricciones de navegación, lectura y rendimiento WebGL.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>👥 Público Objetivo</h3>
+          <ul>
+            <li>Estudiantes de educación básica secundaria, media y primeros semestres universitarios interesados en biología y ciencias ambientales.</li>
+            <li>Docentes que requieren un laboratorio virtual accesible directamente desde cualquier navegador web sin instalaciones pesadas.</li>
+            <li>Edad sugerida: 12 a 20 años, con interfaz clara en español y controles guiados en pantalla.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric"><strong>72.5 → 88.33</strong><span>Mejora de Usabilidad (SUS)</span></div>
+        <div class="metric"><strong>60 FPS</strong><span>Rendimiento WebGL optimizado</span></div>
+        <div class="metric"><strong>100 %</strong><span>Unity Pathway Essentials</span></div>
+        <div class="metric"><strong>2 Casos</strong><span>Ciclo Día 1 y Día 2 en laboratorio</span></div>
+      </div>
+    </section>
+
+    <section id="arquitectura">
+      <h2 class="section-title">Descripción del Sistema Interactivo y Arquitectura</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🚶 Navegación e Interacción</h3>
+          <p>
+            <code>BotanicalWalkthrough.cs</code> gestiona el desplazamiento en primera persona (<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>),
+            detección por proximidad (<kbd>E</kbd> para recoger/colocar/devolver ejemplares), transición suave a la mesa de examen
+            y regreso automático al estante al cerrar cada caso.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🧪 Flujo Clínico y Herramientas</h3>
+          <p>
+            <code>BotanicalClinicalFlow.cs</code> y <code>BotanicalPhysicalActions.cs</code> articulan el uso de Sonda (<kbd>1</kbd>),
+            Lupa (<kbd>2</kbd>), Tijeras (<kbd>3</kbd>), Regadera (<kbd>4</kbd>) y vista anatómica de raíces (<kbd>V</kbd>),
+            permitiendo medir directamente en modo examen sin necesidad de salir con <kbd>Tab</kbd>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>📓 Narrativa y Bitácora UI</h3>
+          <p>
+            <code>BotanicalNarrative.cs</code> y <code>BotanicalGameUI.cs</code> controlan los diálogos con <kbd>F</kbd>,
+            la etiqueta flotante de identificación, la Bitácora de Campo con desplazamiento vertical (<code>ScrollRect</code>),
+            diagramas celulares Antes/Después y el botón fijo de cierre de caso.
+          </p>
+        </div>
+      </div>
+
+      <table class="controls-table">
+        <thead>
+          <tr>
+            <th>Control / Tecla</th>
+            <th>Acción en el Simulador</th>
+            <th>Mejora incorporada en iteración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + Ratón</td><td>Caminar por el laboratorio y orientar la cámara</td><td>Transición fluida entre exploración libre y mesa de examen</td></tr>
+          <tr><td><kbd>F</kbd> / <kbd>Enter</kbd> / <kbd>Espacio</kbd></td><td>Leer notas de Inés y cerrar cuadros de diálogo</td><td>Detección ampliada por proximidad (ya no exige apuntar a un punto exacto)</td></tr>
+          <tr><td><kbd>E</kbd></td><td>Tomar planta, colocar en mesa o devolver caso cerrado al estante</td><td>Indicador visual flotante <em>ETIQUETA AZUL · Inés</em> y retorno directo al estante</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>4</kbd> + Clic</td><td>Seleccionar Sonda, Lupa, Tijeras o Regadera y aplicar sobre el ejemplar</td><td>Uso directo dentro del modo inspección sin bloquear con <kbd>Tab</kbd></td></tr>
+          <tr><td><kbd>V</kbd> / <kbd>J</kbd></td><td>Alternar corte transparente de raíces (<kbd>V</kbd>) y abrir Bitácora (<kbd>J</kbd>)</td><td>Botón visible en HUD, <code>ScrollRect</code> y botón fijo para cerrar caso</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="galeria">
+      <h2 class="section-title">Piezas Gráficas, Preproducción y Capturas Reales</h2>
+      <div class="grid-3">
+        <div class="gallery-card">
+          <img src="assets/core_loop.png" alt="Core Loop de Botánica Interactiva" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Core Loop del Simulador</h4>
+            <p>Ciclo de observación, medición instrumental, hipótesis, tratamiento y validación celular.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/narrativa.png" alt="Arquitectura Narrativa" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Arquitectura Narrativa</h4>
+            <p>Progresión de casos entre el Día 1 (Inés) y el Día 2 (observación y segundo ejemplar).</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/paleta.png" alt="Paleta Cromática WCAG" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Paleta Cromática y Contraste</h4>
+            <p>Sistema visual inspirado en laboratorio botánico con criterios de legibilidad WCAG.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/storyboard.png" alt="Storyboard artesanal" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Storyboard de Preproducción</h4>
+            <p>Secuencia de cámara y acciones clave trazadas durante la fase de diseño.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/webgl_mesa.png" alt="Mesa de examen y herramientas" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Inspección en Mesa de Examen</h4>
+            <p>Integración del HUD inferior, herramientas 3D y acceso directo a la vista de raíces.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/webgl_bitacora.png" alt="Bitácora de Campo en WebGL" onclick="openModal(this.src)" />
+          <div class="cap">
+            <h4>Bitácora de Campo Interactiva</h4>
+            <p>Registro de evidencias, diagnóstico, prescripción y comparación Antes/Después.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produccion">
+      <h2 class="section-title">Libro de Producción (GDD) y Acceso al Prototipo WebGL</h2>
+      <div class="cta-box">
+        <div>
+          <h3>Accede al Libro de Producción completo y prueba el prototipo final</h3>
+          <p>
+            Consulta toda la documentación de preproducción (diseño narrativo, mecánicas MDA, requerimientos IEEE 830 y arte)
+            en el Libro de Producción PDF o inicia directamente el laboratorio 3D en tu navegador.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="docs/Libro_de_Produccion_Botanica_Interactiva.pdf" target="_blank" rel="noopener" class="btn btn-outline">📘 Descargar Libro de Producción</a>
+          <a href="https://travick15.github.io/botanica-interactiva/" target="_blank" rel="noopener" class="btn btn-primary">🌿 Jugar Prototipo WebGL</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h2 class="section-title">Recursos Tecnológicos Utilizados</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🎮 Motor y Gráficos</h3>
+          <p>Unity <code>6000.4.2f1</code> con Universal Render Pipeline (URP), iluminación optimizada y compilación a WebGL / WebAssembly.</p>
+        </div>
+        <div class="card">
+          <h3>💻 Programación y Web</h3>
+          <p>Scripts modulares en C# (<code>BotanicaV11–V17</code>), interfaz uGUI con <code>ScrollRect</code>, HTML5, CSS3 y despliegue en GitHub Pages.</p>
+        </div>
+        <div class="card">
+          <h3>📊 Validación y Formación</h3>
+          <p>Pruebas de usabilidad SUS (72.5 → 88.33), pruebas funcionales en navegador y certificación 100 % en Unity Pathway Essentials.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="creditos">
+    <div class="footer-inner">
+      <div>
+        <h4>Créditos del Proyecto</h4>
+        <p><strong>Autor:</strong> Elber Andrés Collazos Agredo</p>
+        <p><strong>Programa:</strong> Ingeniería Multimedia · ECBTI</p>
+        <p><strong>Curso:</strong> Proyecto de Ingeniería I (TIC) · 202456921</p>
+        <p><strong>Institución:</strong> Universidad Nacional Abierta y a Distancia (UNAD) · 2026</p>
+      </div>
+      <div>
+        <h4>Enlaces del Proyecto</h4>
+        <p>Simulador WebGL: <a href="https://travick15.github.io/botanica-interactiva/" target="_blank" rel="noopener">travick15.github.io/botanica-interactiva</a></p>
+        <p>Código fuente: <a href="https://github.com/travick15/botanica-interactiva" target="_blank" rel="noopener">github.com/travick15/botanica-interactiva</a></p>
+        <p>Libro de Producción: <a href="docs/Libro_de_Produccion_Botanica_Interactiva.pdf" target="_blank" rel="noopener">Libro_de_Produccion_Botanica_Interactiva.pdf</a></p>
+      </div>
+      <div>
+        <h4>Referencias Académicas (APA 7)</h4>
+        <p>Brooke, J. (1996). SUS: A quick and dirty usability scale. Taylor &amp; Francis.</p>
+        <p>Hunicke, R., LeBlanc, M., &amp; Zubek, R. (2004). MDA: A formal approach to game design and game research.</p>
+        <p>W3C. (2018). Web Content Accessibility Guidelines (WCAG) 2.1.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="Vista ampliada" />
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').classList.add('open');
+    }
+  </script>
+</body>
+</html>
